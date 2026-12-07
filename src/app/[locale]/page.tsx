@@ -98,7 +98,7 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
             <article className="mt-8">
               {featured.preview ? (
                 <Link href={`/${locale}/work/${featured.slug}`} tabIndex={-1} aria-hidden="true" className="block">
-                  <ProjectPreview preview={featured.preview} variant="feature" tilt={-0.5} priority />
+                  <ProjectPreview preview={featured.preview} variant="feature" taped priority />
                 </Link>
               ) : null}
               <div className="mt-8 grid gap-6 lg:grid-cols-12">
@@ -126,7 +126,7 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
                         aria-hidden="true"
                         className={`block lg:col-span-6 ${flip ? 'lg:order-2' : ''}`}
                       >
-                        <ProjectPreview preview={project.preview} variant="card" tilt={flip ? 0.8 : -0.8} />
+                        <ProjectPreview preview={project.preview} variant="card" taped />
                       </Link>
                     ) : null}
                     <div className={project.preview ? `lg:col-span-6 ${flip ? 'lg:order-1' : ''}` : 'lg:col-span-7'}>

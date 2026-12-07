@@ -209,6 +209,7 @@ export const projects: Projects = [
     name: { uk: 'Job Radar', en: 'Job Radar', pl: 'Job Radar' },
     label: 'pet',
     year: '2026',
+    preview: { src: '/previews/job-radar.webp', width: 1600, height: 1000 },
     summary: {
       uk: 'Радар IT-вакансій: за розкладом збирає вакансії з RSS DOU, фільтрує їх і надсилає дайджести в Telegram-бот; сайт і бот працюють з однією підпискою.',
       en: 'An IT job radar: collects vacancies from DOU RSS feeds on a schedule, filters them and sends digests to a Telegram bot; the website and the bot share one subscription.',
