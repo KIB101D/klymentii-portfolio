@@ -4,17 +4,17 @@ import type { Project } from '@/content/types';
 
 type Props = {
   preview: NonNullable<Project['preview']>;
-  /** feature: wide 16:9 crop; card: 16:10 crop; page: the whole screenshot. All crops keep the top. */
+  /** feature: wide 21:9 crop; card: 16:10 crop; page: the whole screenshot. All crops keep the top. */
   variant: 'feature' | 'card' | 'page';
   /** Slight tilt in degrees, so the shot sits on the page like the name sticker. */
   tilt?: number;
   priority?: boolean;
 };
 
-const frame = { feature: 'aspect-[16/9]', card: 'aspect-[16/10]', page: '' } as const;
+const frame = { feature: 'aspect-[21/9]', card: 'aspect-[16/10]', page: '' } as const;
 const sizes = {
   feature: '(min-width: 1248px) 1200px, 100vw',
-  card: '(min-width: 768px) 58vw, 100vw',
+  card: '(min-width: 768px) 50vw, 100vw',
   page: '(min-width: 768px) 768px, 100vw',
 } as const;
 

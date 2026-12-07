@@ -43,13 +43,13 @@ function ProjectText({ project, t, locale }: { project: Project; t: Dictionary; 
   return (
     <>
       <ProjectMeta project={project} t={t} />
-      <h3 className="project-name mt-3">
+      <h3 className="project-name mt-2">
         <Link href={`/${locale}/work/${project.slug}`} className="hover:text-accent">
           {project.name[locale]}
         </Link>
       </h3>
       <p className="mt-2 font-semibold">{project.proves[locale]}</p>
-      <p className="mt-3 max-w-[56ch] text-ink-muted">{project.summary[locale]}</p>
+      <p className="mt-2 max-w-[56ch] text-ink-muted">{project.summary[locale]}</p>
     </>
   );
 }
@@ -67,7 +67,7 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
       <SiteHeader locale={locale} t={t} path="" />
       <main id="main" tabIndex={-1} className="container-page pb-24 outline-none">
         {/* Hero: the name sticker is the one loud thing on the page. */}
-        <section className="grid gap-10 pt-14 sm:pt-20 lg:grid-cols-12 lg:items-end lg:gap-12">
+        <section className="grid gap-8 pt-10 sm:pt-14 lg:grid-cols-12 lg:items-end lg:gap-12">
           <h1 className="sticker lg:col-span-7">
             <span className="sticker-line">{first}</span>
             <span className="sticker-line">{rest.join(' ')}</span>
@@ -89,23 +89,23 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
           <ContactList variant="hero" />
         </nav>
 
-        <section id="projects" aria-labelledby="projects-heading" className="mt-16 sm:mt-24">
+        <section id="projects" aria-labelledby="projects-heading" className="mt-14 sm:mt-20">
           <h2 id="projects-heading" className="section-heading">
             {t.home.heading}
           </h2>
 
           {featured ? (
-            <article className="mt-10">
+            <article className="mt-8">
               {featured.preview ? (
                 <Link href={`/${locale}/work/${featured.slug}`} tabIndex={-1} aria-hidden="true" className="block">
-                  <ProjectPreview preview={featured.preview} variant="feature" tilt={-0.6} priority />
+                  <ProjectPreview preview={featured.preview} variant="feature" tilt={-0.5} priority />
                 </Link>
               ) : null}
-              <div className="mt-10 grid gap-8 lg:grid-cols-12">
+              <div className="mt-8 grid gap-6 lg:grid-cols-12">
                 <div className="lg:col-span-7">
                   <ProjectText project={featured} t={t} locale={locale} />
                 </div>
-                <div className="flex flex-col gap-6 lg:col-span-5 lg:items-start">
+                <div className="flex flex-col gap-5 lg:col-span-5 lg:items-start">
                   <Metric project={featured} locale={locale} />
                   <ProjectActions project={featured} t={t} locale={locale} />
                 </div>
@@ -113,29 +113,29 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
             </article>
           ) : null}
 
-          <ul className="mt-20 space-y-20 sm:mt-28 sm:space-y-28">
+          <ul className="mt-14 space-y-14 sm:mt-16 sm:space-y-16">
             {others.map((project, index) => {
               const flip = index % 2 === 0;
               return (
                 <li key={project.slug}>
-                  <article className="grid items-center gap-8 lg:grid-cols-12 lg:gap-14">
+                  <article className="grid items-center gap-6 lg:grid-cols-12 lg:gap-12">
                     {project.preview ? (
                       <Link
                         href={`/${locale}/work/${project.slug}`}
                         tabIndex={-1}
                         aria-hidden="true"
-                        className={`block lg:col-span-7 ${flip ? 'lg:order-2' : ''}`}
+                        className={`block lg:col-span-6 ${flip ? 'lg:order-2' : ''}`}
                       >
                         <ProjectPreview preview={project.preview} variant="card" tilt={flip ? 0.8 : -0.8} />
                       </Link>
                     ) : null}
-                    <div className={project.preview ? `lg:col-span-5 ${flip ? 'lg:order-1' : ''}` : 'lg:col-span-7'}>
+                    <div className={project.preview ? `lg:col-span-6 ${flip ? 'lg:order-1' : ''}` : 'lg:col-span-7'}>
                       <ProjectText project={project} t={t} locale={locale} />
-                      <div className="mt-6">
+                      <div className="mt-4">
                         <Metric project={project} locale={locale} />
                       </div>
                       {project.preview ? (
-                        <div className="mt-6">
+                        <div className="mt-5">
                           <ProjectActions project={project} t={t} locale={locale} />
                         </div>
                       ) : null}
@@ -152,7 +152,7 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
           </ul>
 
           {more.length > 0 ? (
-            <div className="mt-20 border-t border-line pt-6">
+            <div className="mt-14 border-t border-line pt-5">
               <h3 className="text-sm font-semibold text-ink-muted">{t.home.more}</h3>
               <ul className="mt-2">
                 {more.map((project) => (
@@ -168,13 +168,13 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
           ) : null}
         </section>
 
-        <section id="experience" aria-labelledby="experience-heading" className="mt-24 sm:mt-32">
+        <section id="experience" aria-labelledby="experience-heading" className="mt-20 sm:mt-24">
           <h2 id="experience-heading" className="section-heading">
             {t.home.experience}
           </h2>
           <ol className="mt-8">
             {experience.map((item) => (
-              <li key={item.company.en} className="grid gap-2 border-t border-line py-7 md:grid-cols-12 md:gap-8">
+              <li key={item.company.en} className="grid gap-2 border-t border-line py-5 md:grid-cols-12 md:gap-8">
                 <p className="text-sm text-ink-muted md:col-span-3 md:pt-1">{item.period[locale]}</p>
                 <div className="md:col-span-3">
                   <h3 className="text-lg font-bold tracking-tight">{item.role[locale]}</h3>
@@ -190,7 +190,7 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
           </ol>
         </section>
 
-        <footer id="contacts" aria-labelledby="contacts-heading" className="mt-24 sm:mt-32">
+        <footer id="contacts" aria-labelledby="contacts-heading" className="mt-20 sm:mt-24">
           <h2 id="contacts-heading" className="section-heading">
             {t.home.contacts}
           </h2>
