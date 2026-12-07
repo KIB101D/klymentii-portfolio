@@ -1,6 +1,6 @@
 import type { Project, ProjectSlug, Projects } from './types';
 
-/** Texts come from the CVs (UA / EN / PL). Commercial projects first. */
+/** Texts come from the CVs (UA / EN / PL). Home order is the array order. */
 export const projects: Projects = [
   {
     slug: 'casacast',
@@ -47,6 +47,50 @@ export const projects: Projects = [
     },
   },
   {
+    slug: 'screen-to-bug-report',
+    name: { uk: 'Screen to Bug Report', en: 'Screen to Bug Report', pl: 'Screen to Bug Report' },
+    label: 'product',
+    year: '2026',
+    summary: {
+      uk: 'Запис екрана зі зламаним сценарієм перетворюється на баг-репорт, який розробник може відтворити: кроки з кадрами, таймкод збою і текст на екрані, що його доводить.',
+      en: 'A screen recording of a broken flow becomes a bug report a developer can reproduce: steps with frames, the timecode of the failure and the on-screen text that proves it.',
+      pl: 'Nagranie ekranu z niedziałającym scenariuszem zamienia się w raport błędu, który programista może odtworzyć: kroki z klatkami, timecode awarii i tekst na ekranie, który ją potwierdza.',
+    },
+    points: {
+      uk: [
+        'Кожен факт позначено: видно на екрані, каже спікер або невідомо; без вигаданих стек-трейсів і причин. Вердикт: відтворюється, не видно на записі (спікер каже про збій, якого екран не показує) або потрібне уточнення.',
+        'Gemini API з responseSchema; відповідь перевіряється Zod-схемою з перехресними правилами між полями, а невалідна отримує один повторний запит.',
+        'Набір тестових записів з очікуваними фактами, записаними до першого запуску, і скрипт оцінки: знайдені факти, таймкоди ±2 с, вигадані факти. На фінальній конфігурації 0 вигаданих фактів.',
+        'Час і ціна кожного запуску видно у звіті: медіана 8 с і ≈ $0.003 за запис. Кадри знімаються в браузері через canvas, без ffmpeg на сервері; записи видаляються одразу після аналізу.',
+        'Демо-магазин з реальним дефектом і виправлена версія для перевірки; клік по кроку перемотує плеєр на потрібний кадр, експорт у Markdown або JSON.',
+      ],
+      en: [
+        'Every fact is marked as on screen, speaker says or unknown, with no invented stack traces or causes. Verdict: reproducible, not visible (the speaker claims a failure the screen does not show) or needs clarification.',
+        'Gemini API with a responseSchema; the answer is checked by a Zod schema with cross-field rules, and an invalid one gets a single retry.',
+        'A set of test recordings with expected facts written before the first run, plus an evaluation script: facts found, timecodes within ±2 s, invented facts. The final configuration invents none.',
+        'Time and cost of every run are shown in the report: 8 s median and ≈ $0.003 per recording. Frames are captured in the browser with canvas, no ffmpeg on the server; recordings are deleted right after analysis.',
+        'A demo store with a real defect and a fixed version to compare; clicking a step jumps the player to its frame, export to Markdown or JSON.',
+      ],
+      pl: [
+        'Każdy fakt jest oznaczony: widoczny na ekranie, mówi o nim prelegent albo nieznany; bez wymyślonych stack trace’ów i przyczyn. Werdykt: odtwarzalny, niewidoczny (prelegent mówi o błędzie, którego ekran nie pokazuje) albo wymaga doprecyzowania.',
+        'Gemini API z responseSchema; odpowiedź jest sprawdzana schematem Zod z regułami między polami, a niepoprawna dostaje jedno ponowienie.',
+        'Zestaw nagrań testowych z oczekiwanymi faktami zapisanymi przed pierwszym uruchomieniem i skrypt oceny: znalezione fakty, timecode’y ±2 s, wymyślone fakty. Końcowa konfiguracja nie wymyśla żadnych.',
+        'Czas i koszt każdego uruchomienia widać w raporcie: mediana 8 s i ≈ $0.003 za nagranie. Klatki są przechwytywane w przeglądarce przez canvas, bez ffmpeg na serwerze; nagrania są usuwane zaraz po analizie.',
+        'Sklep demo z prawdziwym błędem i poprawiona wersja do porównania; kliknięcie kroku przewija odtwarzacz do jego klatki, eksport do Markdown lub JSON.',
+      ],
+    },
+    stack: ['Next.js 16', 'TypeScript', 'Gemini API', 'Zod', 'Vercel Blob'],
+    links: {
+      demo: 'https://screen-to-bug-report.vercel.app/',
+      demoNote: {
+        uk: 'Магазин з дефектом для запису: /demo.',
+        en: 'Store with the defect to record: /demo.',
+        pl: 'Sklep z błędem do nagrania: /demo.',
+      },
+      github: 'https://github.com/KIB101D/screen-to-bug-report',
+    },
+  },
+  {
     slug: 'ekonom',
     name: { uk: 'Економ', en: 'Ekonom', pl: 'Ekonom' },
     label: 'freelance',
@@ -81,39 +125,6 @@ export const projects: Projects = [
       demo: 'https://ekonom-dashboard-demo.vercel.app/',
       github: 'https://github.com/KIB101D/ekonom-dashboard',
     },
-  },
-  {
-    slug: 'loop',
-    name: { uk: 'LOOP', en: 'LOOP', pl: 'LOOP' },
-    label: 'freelance',
-    year: '2026',
-    summary: {
-      uk: 'Креативний скрол-лендінг магазину платівок, касет і аудіотехніки у прямій співпраці з дизайнером: 3D-показ товарів, 2D-анімація і музика, що генерується в браузері та синхронізована зі скролом.',
-      en: 'A creative scroll-driven landing page for a vinyl, tape and audio-gear shop, built in direct collaboration with a designer: 3D product showcase, 2D animation and in-browser generated music synced to the scroll.',
-      pl: 'Kreatywny landing sterowany scrollem dla sklepu z winylami i sprzętem audio, we współpracy z projektantem: produkty w 3D, animacja 2D i muzyka generowana w przeglądarce, zsynchronizowana ze scrollem.',
-    },
-    points: {
-      uk: [
-        '3D-показ платівок, конверта й техніки на Three.js з інтерактивом: платівку на столі можна вибрати кліком (raycasting), і вона починає грати; hover-стани й анімація моделей.',
-        'Скрол-сцени на GSAP ScrollTrigger і Lenis, 2D-анімація рукописного логотипа (Rough.js), паралакс і кастомний курсор; швидкість обертання платівок залежить від скролу.',
-        'Аудіо на Web Audio API: 5 треків синтезуються в браузері без жодного аудіофайлу, відтворення прив’язане до секцій скролу, скретч по кліку на платівку, еквалайзер у реальному часі.',
-        'Оптимізація 3D: один WebGL-рендерер на всі сцени (viewport + scissor) з пропуском невидимих секцій, обмежений pixel ratio і легші тіні на мобільних, повне звільнення ресурсів.',
-      ],
-      en: [
-        'Interactive Three.js showcase of records, sleeve and gear: pick a record on the table with a click (raycasting) and it starts playing; hover states and model animation.',
-        'Scroll scenes on GSAP ScrollTrigger and Lenis, 2D animation of the hand-drawn logo (Rough.js), parallax and a custom cursor; record spin speed follows the scroll.',
-        'Web Audio API sound: 5 tracks synthesised in the browser with no audio files, playback tied to scroll sections, scratch on record click and a real-time equaliser.',
-        '3D performance: one WebGL renderer for every scene (viewport + scissor) that skips off-screen sections, capped pixel ratio and lighter shadows on mobile, full resource cleanup.',
-      ],
-      pl: [
-        'Interaktywna prezentacja płyt, okładki i sprzętu w Three.js: płytę na stole można wybrać kliknięciem (raycasting) i zaczyna grać; stany hover i animacja modeli.',
-        'Sceny scrollowe na GSAP ScrollTrigger i Lenis, animacja 2D odręcznego logo (Rough.js), paralaksa i własny kursor; prędkość obrotu płyt zależy od scrolla.',
-        'Dźwięk w Web Audio API: 5 utworów syntezowanych w przeglądarce bez plików audio, odtwarzanie powiązane z sekcjami scrolla, scratch po kliknięciu płyty, korektor w czasie rzeczywistym.',
-        'Optymalizacja 3D: jeden renderer WebGL dla wszystkich scen (viewport + scissor) z pomijaniem niewidocznych sekcji, ograniczony pixel ratio i lżejsze cienie na urządzeniach mobilnych, pełne zwalnianie zasobów.',
-      ],
-    },
-    stack: ['React', 'TypeScript', 'Three.js', 'GSAP', 'Lenis', 'Web Audio'],
-    links: { demo: 'https://loop-records.vercel.app/' },
   },
   {
     slug: 'job-radar',
@@ -158,6 +169,39 @@ export const projects: Projects = [
     },
   },
   {
+    slug: 'loop',
+    name: { uk: 'LOOP', en: 'LOOP', pl: 'LOOP' },
+    label: 'freelance',
+    year: '2026',
+    summary: {
+      uk: 'Креативний скрол-лендінг магазину платівок, касет і аудіотехніки у прямій співпраці з дизайнером: 3D-показ товарів, 2D-анімація і музика, що генерується в браузері та синхронізована зі скролом.',
+      en: 'A creative scroll-driven landing page for a vinyl, tape and audio-gear shop, built in direct collaboration with a designer: 3D product showcase, 2D animation and in-browser generated music synced to the scroll.',
+      pl: 'Kreatywny landing sterowany scrollem dla sklepu z winylami i sprzętem audio, we współpracy z projektantem: produkty w 3D, animacja 2D i muzyka generowana w przeglądarce, zsynchronizowana ze scrollem.',
+    },
+    points: {
+      uk: [
+        '3D-показ платівок, конверта й техніки на Three.js з інтерактивом: платівку на столі можна вибрати кліком (raycasting), і вона починає грати; hover-стани й анімація моделей.',
+        'Скрол-сцени на GSAP ScrollTrigger і Lenis, 2D-анімація рукописного логотипа (Rough.js), паралакс і кастомний курсор; швидкість обертання платівок залежить від скролу.',
+        'Аудіо на Web Audio API: 5 треків синтезуються в браузері без жодного аудіофайлу, відтворення прив’язане до секцій скролу, скретч по кліку на платівку, еквалайзер у реальному часі.',
+        'Оптимізація 3D: один WebGL-рендерер на всі сцени (viewport + scissor) з пропуском невидимих секцій, обмежений pixel ratio і легші тіні на мобільних, повне звільнення ресурсів.',
+      ],
+      en: [
+        'Interactive Three.js showcase of records, sleeve and gear: pick a record on the table with a click (raycasting) and it starts playing; hover states and model animation.',
+        'Scroll scenes on GSAP ScrollTrigger and Lenis, 2D animation of the hand-drawn logo (Rough.js), parallax and a custom cursor; record spin speed follows the scroll.',
+        'Web Audio API sound: 5 tracks synthesised in the browser with no audio files, playback tied to scroll sections, scratch on record click and a real-time equaliser.',
+        '3D performance: one WebGL renderer for every scene (viewport + scissor) that skips off-screen sections, capped pixel ratio and lighter shadows on mobile, full resource cleanup.',
+      ],
+      pl: [
+        'Interaktywna prezentacja płyt, okładki i sprzętu w Three.js: płytę na stole można wybrać kliknięciem (raycasting) i zaczyna grać; stany hover i animacja modeli.',
+        'Sceny scrollowe na GSAP ScrollTrigger i Lenis, animacja 2D odręcznego logo (Rough.js), paralaksa i własny kursor; prędkość obrotu płyt zależy od scrolla.',
+        'Dźwięk w Web Audio API: 5 utworów syntezowanych w przeglądarce bez plików audio, odtwarzanie powiązane z sekcjami scrolla, scratch po kliknięciu płyty, korektor w czasie rzeczywistym.',
+        'Optymalizacja 3D: jeden renderer WebGL dla wszystkich scen (viewport + scissor) z pomijaniem niewidocznych sekcji, ograniczony pixel ratio i lżejsze cienie na urządzeniach mobilnych, pełne zwalnianie zasobów.',
+      ],
+    },
+    stack: ['React', 'TypeScript', 'Three.js', 'GSAP', 'Lenis', 'Web Audio'],
+    links: { demo: 'https://loop-records.vercel.app/' },
+  },
+  {
     slug: 'epoch',
     name: { uk: 'Epoch', en: 'Epoch', pl: 'Epoch' },
     label: 'pet',
@@ -188,50 +232,6 @@ export const projects: Projects = [
     links: {
       demo: 'https://web-nine-sandy-84.vercel.app/',
       github: 'https://github.com/KIB101D/epoch',
-    },
-  },
-  {
-    slug: 'screen-to-bug-report',
-    name: { uk: 'Screen to Bug Report', en: 'Screen to Bug Report', pl: 'Screen to Bug Report' },
-    label: 'pet',
-    year: '2026',
-    summary: {
-      uk: 'Запис екрана зі зламаним сценарієм перетворюється на баг-репорт, який розробник може відтворити: кроки з кадрами, таймкод збою і текст на екрані, що його доводить.',
-      en: 'A screen recording of a broken flow becomes a bug report a developer can reproduce: steps with frames, the timecode of the failure and the on-screen text that proves it.',
-      pl: 'Nagranie ekranu z niedziałającym scenariuszem zamienia się w raport błędu, który programista może odtworzyć: kroki z klatkami, timecode awarii i tekst na ekranie, który ją potwierdza.',
-    },
-    points: {
-      uk: [
-        'Кожен факт позначено: видно на екрані, каже спікер або невідомо; без вигаданих стек-трейсів і причин. Вердикт: відтворюється, не видно на записі (спікер каже про збій, якого екран не показує) або потрібне уточнення.',
-        'Gemini API з responseSchema; відповідь перевіряється Zod-схемою з перехресними правилами між полями, а невалідна отримує один повторний запит.',
-        'Набір тестових записів з очікуваними фактами, записаними до першого запуску, і скрипт оцінки: знайдені факти, таймкоди ±2 с, вигадані факти. На фінальній конфігурації 0 вигаданих фактів.',
-        'Час і ціна кожного запуску видно у звіті: медіана 8 с і ≈ $0.003 за запис. Кадри знімаються в браузері через canvas, без ffmpeg на сервері; записи видаляються одразу після аналізу.',
-        'Демо-магазин з реальним дефектом і виправлена версія для перевірки; клік по кроку перемотує плеєр на потрібний кадр, експорт у Markdown або JSON.',
-      ],
-      en: [
-        'Every fact is marked as on screen, speaker says or unknown, with no invented stack traces or causes. Verdict: reproducible, not visible (the speaker claims a failure the screen does not show) or needs clarification.',
-        'Gemini API with a responseSchema; the answer is checked by a Zod schema with cross-field rules, and an invalid one gets a single retry.',
-        'A set of test recordings with expected facts written before the first run, plus an evaluation script: facts found, timecodes within ±2 s, invented facts. The final configuration invents none.',
-        'Time and cost of every run are shown in the report: 8 s median and ≈ $0.003 per recording. Frames are captured in the browser with canvas, no ffmpeg on the server; recordings are deleted right after analysis.',
-        'A demo store with a real defect and a fixed version to compare; clicking a step jumps the player to its frame, export to Markdown or JSON.',
-      ],
-      pl: [
-        'Każdy fakt jest oznaczony: widoczny na ekranie, mówi o nim prelegent albo nieznany; bez wymyślonych stack trace’ów i przyczyn. Werdykt: odtwarzalny, niewidoczny (prelegent mówi o błędzie, którego ekran nie pokazuje) albo wymaga doprecyzowania.',
-        'Gemini API z responseSchema; odpowiedź jest sprawdzana schematem Zod z regułami między polami, a niepoprawna dostaje jedno ponowienie.',
-        'Zestaw nagrań testowych z oczekiwanymi faktami zapisanymi przed pierwszym uruchomieniem i skrypt oceny: znalezione fakty, timecode’y ±2 s, wymyślone fakty. Końcowa konfiguracja nie wymyśla żadnych.',
-        'Czas i koszt każdego uruchomienia widać w raporcie: mediana 8 s i ≈ $0.003 za nagranie. Klatki są przechwytywane w przeglądarce przez canvas, bez ffmpeg na serwerze; nagrania są usuwane zaraz po analizie.',
-        'Sklep demo z prawdziwym błędem i poprawiona wersja do porównania; kliknięcie kroku przewija odtwarzacz do jego klatki, eksport do Markdown lub JSON.',
-      ],
-    },
-    stack: ['Next.js 16', 'TypeScript', 'Gemini API', 'Zod', 'Vercel Blob'],
-    links: {
-      demo: 'https://screen-to-bug-report.vercel.app/',
-      demoNote: {
-        uk: 'Магазин з дефектом для запису: /demo.',
-        en: 'Store with the defect to record: /demo.',
-        pl: 'Sklep z błędem do nagrania: /demo.',
-      },
-      github: 'https://github.com/KIB101D/screen-to-bug-report',
     },
   },
   {

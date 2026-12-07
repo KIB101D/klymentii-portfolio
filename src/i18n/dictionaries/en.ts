@@ -19,6 +19,7 @@ export const en = {
   project: {
     labels: {
       freelance: 'Freelance',
+      product: 'Product',
       pet: 'Pet project',
     },
     back: 'All projects',

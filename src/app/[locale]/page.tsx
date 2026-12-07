@@ -41,6 +41,28 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
           </ul>
         </nav>
 
+        <section aria-labelledby="skills-heading" className="mt-12 sm:mt-16">
+          <h2 id="skills-heading" className="section-heading">
+            {t.home.skills}
+          </h2>
+          <dl className="mt-8 grid gap-6 sm:grid-cols-2">
+            {skills.map((group) => (
+              <div key={group.title.en}>
+                <dt className="text-sm font-semibold">{group.title[locale]}</dt>
+                <dd className="mt-3">
+                  <ul className="flex flex-wrap gap-2">
+                    {group.items.map((item) => (
+                      <li key={item} className="chip">
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
         <section aria-labelledby="projects-heading" className="mt-16 sm:mt-24">
           <h2 id="projects-heading" className="section-heading">
             {t.home.heading}
@@ -94,28 +116,6 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
               </li>
             ))}
           </ol>
-        </section>
-
-        <section aria-labelledby="skills-heading" className="mt-16 sm:mt-24">
-          <h2 id="skills-heading" className="section-heading">
-            {t.home.skills}
-          </h2>
-          <dl className="mt-8 grid gap-6 sm:grid-cols-2">
-            {skills.map((group) => (
-              <div key={group.title.en}>
-                <dt className="text-sm font-semibold">{group.title[locale]}</dt>
-                <dd className="mt-3">
-                  <ul className="flex flex-wrap gap-2">
-                    {group.items.map((item) => (
-                      <li key={item} className="chip">
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </dd>
-              </div>
-            ))}
-          </dl>
         </section>
       </main>
     </>

@@ -12,7 +12,7 @@ export type ProjectSlug =
   | 'screen-to-bug-report'
   | 'canopy-configurator'
   | 'reactshop';
-export type ProjectLabel = 'freelance' | 'pet';
+export type ProjectLabel = 'freelance' | 'product' | 'pet';
 
 export type ProjectLink = { label: L10n; href: string };
 

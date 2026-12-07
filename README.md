@@ -1,7 +1,7 @@
 # klymentii-portfolio
 
-Portfolio of Klymentii Boiko, Full-stack / Product Engineer: intro, contacts, eight projects with their own pages,
-experience and stack, in Ukrainian, English and Polish.
+Portfolio of Klymentii Boiko, Full-stack / Product Engineer: intro, contacts, stack, eight projects with their own pages
+and experience, in Ukrainian, English and Polish.
 Live: https://klymentii-portfolio.vercel.app
 
 ## Stack
@@ -12,7 +12,7 @@ Next.js 16 (App Router, fully static) · TypeScript strict · Tailwind CSS 4 · 
 
 ```
 src/
-  app/[locale]/              home: name, intro, contacts, projects, experience, stack
+  app/[locale]/              home: name, intro, contacts, stack, projects, experience
   app/[locale]/work/[slug]/  project page: description, stack, demo and GitHub links
   proxy.ts                   redirects unprefixed paths by Accept-Language (x-default: /en)
   i18n/                      locale config and typed dictionaries (en.ts is the schema)

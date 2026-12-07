@@ -20,6 +20,7 @@ export const pl: Dictionary = {
   project: {
     labels: {
       freelance: 'Freelance',
+      product: 'Produkt',
       pet: 'Projekt własny',
     },
     back: 'Wszystkie projekty',
