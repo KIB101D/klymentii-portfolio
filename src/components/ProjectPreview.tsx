@@ -1,12 +1,13 @@
 import Image from 'next/image';
+import type { CSSProperties } from 'react';
 import type { Project } from '@/content/types';
 
 type Props = {
   preview: NonNullable<Project['preview']>;
-  /** feature: full width, height capped to about half the screen; card: 16:10 crop; page: the whole screenshot. All crops keep the top. */
+  /** feature: full width, height capped to about half the screen (unused on Home now); card: 16:10 crop; page: the whole screenshot. All crops keep the top. */
   variant: 'feature' | 'card' | 'page';
-  /** A strip of tape on top, so the shot sits on the page like the name sticker. */
-  taped?: boolean;
+  /** Slight tilt in degrees, so the shot sits on the page like the name sticker. */
+  tilt?: number;
   priority?: boolean;
 };
 
@@ -18,12 +19,13 @@ const sizes = {
 } as const;
 
 /** Screenshot, or a muted looping clip over it; the clip is hidden for prefers-reduced-motion. */
-export function ProjectPreview({ preview, variant, taped = false, priority }: Props) {
+export function ProjectPreview({ preview, variant, tilt = 0, priority }: Props) {
   const cropped = variant !== 'page';
+  const style = { '--tilt': `${tilt}deg` } as CSSProperties;
   const media = cropped ? 'absolute inset-0 h-full w-full object-cover object-top' : 'h-auto w-full';
 
   return (
-    <div className={`shot ${taped ? 'shot-taped' : ''}`}>
+    <div className={`shot ${tilt ? 'shot-taped' : ''}`} style={style}>
       <div className={`shot-frame relative ${frame[variant]}`}>
         <Image
           src={preview.src}

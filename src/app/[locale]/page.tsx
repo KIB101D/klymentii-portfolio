@@ -59,7 +59,7 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
   if (!isLocale(locale)) notFound();
   const t = getDictionary(locale);
   const [first, ...rest] = site.name[locale].split(' ');
-  const [featured, ...others] = projects.filter((p) => !p.more);
+  const main = projects.filter((p) => !p.more);
   const more = projects.filter((p) => p.more);
 
   return (
@@ -94,28 +94,13 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
             {t.home.heading}
           </h2>
 
-          {featured ? (
-            <article className="mt-8">
-              {featured.preview ? (
-                <Link href={`/${locale}/work/${featured.slug}`} tabIndex={-1} aria-hidden="true" className="block">
-                  <ProjectPreview preview={featured.preview} variant="feature" taped priority />
-                </Link>
-              ) : null}
-              <div className="mt-8 grid gap-6 lg:grid-cols-12">
-                <div className="lg:col-span-7">
-                  <ProjectText project={featured} t={t} locale={locale} />
-                </div>
-                <div className="flex flex-col gap-5 lg:col-span-5 lg:items-start">
-                  <Metric project={featured} locale={locale} />
-                  <ProjectActions project={featured} t={t} locale={locale} />
-                </div>
-              </div>
-            </article>
-          ) : null}
-
-          <ul className="mt-14 space-y-14 sm:mt-16 sm:space-y-16">
-            {others.map((project, index) => {
-              const flip = index % 2 === 0;
+          <ul className="mt-10 space-y-14 sm:space-y-16">
+            {main.map((project, index) => {
+              // Casacast leads with a bigger shot; the rows after it alternate sides.
+              const lead = index === 0;
+              const flip = index % 2 === 1;
+              const shotSpan = lead ? 'lg:col-span-7' : 'lg:col-span-6';
+              const textSpan = lead ? 'lg:col-span-5' : 'lg:col-span-6';
               return (
                 <li key={project.slug}>
                   <article className="grid items-center gap-6 lg:grid-cols-12 lg:gap-12">
@@ -124,12 +109,12 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
                         href={`/${locale}/work/${project.slug}`}
                         tabIndex={-1}
                         aria-hidden="true"
-                        className={`block lg:col-span-6 ${flip ? 'lg:order-2' : ''}`}
+                        className={`block ${shotSpan} ${flip ? 'lg:order-2' : ''}`}
                       >
-                        <ProjectPreview preview={project.preview} variant="card" taped />
+                        <ProjectPreview preview={project.preview} variant="card" tilt={flip ? 0.8 : -0.8} priority={lead} />
                       </Link>
                     ) : null}
-                    <div className={project.preview ? `lg:col-span-6 ${flip ? 'lg:order-1' : ''}` : 'lg:col-span-7'}>
+                    <div className={project.preview ? `${textSpan} ${flip ? 'lg:order-1' : ''}` : 'lg:col-span-7'}>
                       <ProjectText project={project} t={t} locale={locale} />
                       <div className="mt-4">
                         <Metric project={project} locale={locale} />

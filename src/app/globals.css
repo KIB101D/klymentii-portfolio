@@ -304,9 +304,10 @@
     font-variant-numeric: tabular-nums;
   }
 
-  /* Project screenshots sit on the page like the name sticker: held by a strip of tape. Kept straight so text stays sharp. */
+  /* Project screenshots sit on the page like the name sticker: a slight tilt and a strip of tape. */
   .shot {
     position: relative;
+    transform: rotate(var(--tilt, 0deg));
   }
 
   .shot-frame {
@@ -325,7 +326,7 @@
     left: 50%;
     width: 6.5rem;
     height: 1.5rem;
-    transform: translateX(-50%) rotate(-2deg);
+    transform: translateX(-50%) rotate(calc(var(--tilt, 0deg) * -3));
     background: color-mix(in oklab, var(--sun) 78%, transparent);
     box-shadow: 0 1px 2px rgb(0 0 0 / 0.12);
   }
