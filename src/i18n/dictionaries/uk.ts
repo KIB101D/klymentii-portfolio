@@ -3,10 +3,11 @@ import type { Dictionary } from './en';
 export const uk: Dictionary = {
   meta: {
     title: 'Климентій Бойко, Full-stack / Product Engineer',
-    description: 'Проєкти Климентія Бойка: Casacast, Економ, LOOP, Job Radar, Epoch, Screen to Bug Report, Canopy Configurator, ReactShop.',
+    description: 'Проєкти Климентія Бойка: Casacast, Screen to Bug Report, Економ, Job Radar, LOOP, Epoch, Canopy Configurator.',
   },
   nav: {
     skip: 'Перейти до змісту',
+    main: 'Основна навігація',
     language: 'Мова',
     themeToDark: 'Увімкнути темну тему',
     themeToLight: 'Увімкнути світлу тему',
@@ -16,6 +17,8 @@ export const uk: Dictionary = {
     experience: 'Досвід',
     skills: 'Стек',
     contacts: 'Контакти',
+    fullStack: 'Повний стек',
+    more: 'Ще',
   },
   project: {
     labels: {
@@ -28,5 +31,8 @@ export const uk: Dictionary = {
     github: 'GitHub',
     stack: 'Стек',
     opensInNewTab: 'відкривається в новій вкладці',
+    task: 'Задача',
+    solution: 'Рішення',
+    result: 'Результат',
   },
 };

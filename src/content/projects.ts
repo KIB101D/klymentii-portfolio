@@ -12,6 +12,11 @@ export const projects: Projects = [
       en: 'A full real-estate agency website with an admin panel: each listing is published to several services at once, and email conversations with leads happen right inside the app.',
       pl: 'Pełnoprawna strona agencji nieruchomości z panelem administracyjnym: ogłoszenie trafia jednocześnie do kilku serwisów, a korespondencja e-mail z leadami odbywa się bezpośrednio w interfejsie aplikacji.',
     },
+    proves: {
+      uk: 'Черги з ретраями, інтеграції, авторизація, 170+ тестів',
+      en: 'Queues with retries, integrations, auth, 170+ tests',
+      pl: 'Kolejki z ponowieniami, integracje, autoryzacja, 170+ testów',
+    },
     points: {
       uk: [
         'Мультипублікація: агент вносить оголошення один раз, і воно виходить на сайт агенції, у XML-фід для порталів і в Telegram-канал. Продане знімається з усіх каналів автоматично.',
@@ -56,6 +61,11 @@ export const projects: Projects = [
       en: 'A screen recording of a broken flow becomes a bug report a developer can reproduce: steps with frames, the timecode of the failure and the on-screen text that proves it.',
       pl: 'Nagranie ekranu z niedziałającym scenariuszem zamienia się w raport błędu, który programista może odtworzyć: kroki z klatkami, timecode awarii i tekst na ekranie, który ją potwierdza.',
     },
+    proves: {
+      uk: 'LLM з перевіркою якості, оцінкою і ціною запиту',
+      en: 'LLM output with validation, evaluation and per-run cost',
+      pl: 'LLM z walidacją, oceną jakości i kosztem zapytania',
+    },
     points: {
       uk: [
         'Кожен факт позначено: видно на екрані, каже спікер або невідомо; без вигаданих стек-трейсів і причин. Вердикт: відтворюється, не видно на записі (спікер каже про збій, якого екран не показує) або потрібне уточнення.',
@@ -79,6 +89,50 @@ export const projects: Projects = [
         'Sklep demo z prawdziwym błędem i poprawiona wersja do porównania; kliknięcie kroku przewija odtwarzacz do jego klatki, eksport do Markdown lub JSON.',
       ],
     },
+    story: {
+      task: {
+        uk: 'Тестувальник записує екран зі збоєм і своїми словами пояснює, що сталося. Розробнику потрібен звіт, який можна відтворити крок за кроком, а модель не має права вигадувати стек-трейси, причини чи очікувану поведінку.',
+        en: 'A tester records a broken flow and explains it in their own words. A developer needs a report they can reproduce step by step, and the model must not invent stack traces, causes or expected behaviour.',
+        pl: 'Tester nagrywa ekran z błędem i własnymi słowami opisuje, co się stało. Programista potrzebuje raportu, który da się odtworzyć krok po kroku, a model nie może wymyślać stack trace’ów, przyczyn ani oczekiwanego zachowania.',
+      },
+      result: {
+        uk: 'Очікувані факти записані до першого запуску. На чотирьох тестових записах вердикт правильний у кожному прогоні і жодного вигаданого факту; медіана 8 с і ≈ $0.003 за запис.',
+        en: 'Expected facts were written before the first run. On four test recordings the verdict is right in every run and no fact is invented; 8 s median and ≈ $0.003 per recording.',
+        pl: 'Oczekiwane fakty zapisano przed pierwszym uruchomieniem. Na czterech nagraniach testowych werdykt jest poprawny w każdym przebiegu i żaden fakt nie jest wymyślony; mediana 8 s i ≈ $0.003 za nagranie.',
+      },
+      table: {
+        caption: {
+          uk: 'Оцінка на тестових записах (gemini-3.5-flash-lite, 1 кадр/с, висока роздільність кадрів)',
+          en: 'Evaluation on test recordings (gemini-3.5-flash-lite, 1 fps, high media resolution)',
+          pl: 'Ocena na nagraniach testowych (gemini-3.5-flash-lite, 1 kl./s, wysoka rozdzielczość klatek)',
+        },
+        head: {
+          uk: ['Запис', 'Що перевіряє', 'Вердикт', 'Факти', 'Таймкоди ±2 с', 'Вигадано'],
+          en: ['Recording', 'What it tests', 'Verdict', 'Facts', 'Timecodes ±2 s', 'Invented'],
+          pl: ['Nagranie', 'Co sprawdza', 'Werdykt', 'Fakty', 'Timecode’y ±2 s', 'Wymyślone'],
+        },
+        rows: {
+          uk: [
+            ['R1', 'Звичайний запис з поясненням до збою', '✓ ×2', '5/6, 5/6', '3/3, 3/3', '0'],
+            ['R2', 'Дія без коментаря, «сторінка три… ой, дві»', '✓ ×2', '5/8, 5/8', '4/4, 3/4', '0'],
+            ['R3', 'Спікер каже про збій на виправленій сторінці', 'not_visible ✓ ×2', '7/7, 7/7', '2/2, 2/2', '0'],
+            ['R4', 'Новий запис після налаштування, кнопка «Next →»', '✓', '6/6', '3/3', '0'],
+          ],
+          en: [
+            ['R1', 'Narrated lead-up and failure', '✓ ×2', '5/6, 5/6', '3/3, 3/3', '0'],
+            ['R2', 'Unnarrated search, “page three… sorry, two”', '✓ ×2', '5/8, 5/8', '4/4, 3/4', '0'],
+            ['R3', 'Speaker claims a failure on the fixed page', 'not_visible ✓ ×2', '7/7, 7/7', '2/2, 2/2', '0'],
+            ['R4', 'Recorded after tuning, “Next →” button', '✓', '6/6', '3/3', '0'],
+          ],
+          pl: [
+            ['R1', 'Zwykłe nagranie z komentarzem do błędu', '✓ ×2', '5/6, 5/6', '3/3, 3/3', '0'],
+            ['R2', 'Akcja bez komentarza, „strona trzecia… nie, druga”', '✓ ×2', '5/8, 5/8', '4/4, 3/4', '0'],
+            ['R3', 'Prelegent mówi o błędzie na poprawionej stronie', 'not_visible ✓ ×2', '7/7, 7/7', '2/2, 2/2', '0'],
+            ['R4', 'Nowe nagranie po strojeniu, przycisk „Next →”', '✓', '6/6', '3/3', '0'],
+          ],
+        },
+      },
+    },
     stack: ['Next.js 16', 'TypeScript', 'Gemini API', 'Zod', 'Vercel Blob'],
     links: {
       demo: 'https://screen-to-bug-report.vercel.app/',
@@ -99,6 +153,11 @@ export const projects: Projects = [
       uk: 'Аналітичний дашборд продажів для реального продуктового магазину: дані продажів перетворюються на рейтинги товарів, порівняння і підказки, що і скільки дозамовити.',
       en: 'A sales analytics dashboard for a real grocery store: sales data turned into product rankings, comparisons and hints on what to reorder and how much.',
       pl: 'Dashboard analityki sprzedaży dla prawdziwego sklepu spożywczego: dane sprzedażowe zamieniają się w rankingi produktów, porównania i podpowiedzi, co i ile domówić.',
+    },
+    proves: {
+      uk: 'Дані бізнесу → рішення: метрики, рейтинги, дозамовлення',
+      en: 'Business data into decisions: metrics, rankings, reorders',
+      pl: 'Dane biznesowe w decyzje: metryki, rankingi, domówienia',
     },
     points: {
       uk: [
@@ -135,6 +194,11 @@ export const projects: Projects = [
       uk: 'Радар IT-вакансій: за розкладом збирає вакансії з RSS DOU, фільтрує їх і надсилає дайджести в Telegram-бот; сайт і бот працюють з однією підпискою.',
       en: 'An IT job radar: collects vacancies from DOU RSS feeds on a schedule, filters them and sends digests to a Telegram bot; the website and the bot share one subscription.',
       pl: 'Radar ofert IT: według harmonogramu zbiera oferty z kanałów RSS DOU, filtruje je i wysyła podsumowania do bota Telegram; strona i bot korzystają z jednej subskrypcji.',
+    },
+    proves: {
+      uk: 'Парсинг, Telegram-бот, фонові задачі, 400+ тестів',
+      en: 'Scraping, Telegram bot, background jobs, 400+ tests',
+      pl: 'Parsowanie, bot Telegram, zadania w tle, 400+ testów',
     },
     points: {
       uk: [
@@ -178,6 +242,11 @@ export const projects: Projects = [
       en: 'A creative scroll-driven landing page for a vinyl, tape and audio-gear shop, built in direct collaboration with a designer: 3D product showcase, 2D animation and in-browser generated music synced to the scroll.',
       pl: 'Kreatywny landing sterowany scrollem dla sklepu z winylami i sprzętem audio, we współpracy z projektantem: produkty w 3D, animacja 2D i muzyka generowana w przeglądarce, zsynchronizowana ze scrollem.',
     },
+    proves: {
+      uk: '3D, скрол-анімація і звук у браузері в парі з дизайнером',
+      en: '3D, scroll animation and in-browser sound, with a designer',
+      pl: '3D, animacja scrolla i dźwięk w przeglądarce, z projektantem',
+    },
     points: {
       uk: [
         '3D-показ платівок, конверта й техніки на Three.js з інтерактивом: платівку на столі можна вибрати кліком (raycasting), і вона починає грати; hover-стани й анімація моделей.',
@@ -211,6 +280,11 @@ export const projects: Projects = [
       en: 'A history quiz product with a subscription paywall: free chapters for everyone, Stripe Checkout for premium, and access driven by Stripe events.',
       pl: 'Historyczny quiz z płatną subskrypcją: darmowe rozdziały dla wszystkich, Stripe Checkout dla wersji premium, a dostępem sterują zdarzenia Stripe.',
     },
+    proves: {
+      uk: 'Підписки Stripe, вебхуки, DynamoDB',
+      en: 'Stripe subscriptions, webhooks, DynamoDB',
+      pl: 'Subskrypcje Stripe, webhooki, DynamoDB',
+    },
     points: {
       uk: [
         'Вебхуки Stripe перевіряються за сирим тілом запиту, обробка ідемпотентна і стійка до неправильного порядку подій; повний цикл підписки з пільговим періодом для past_due і Customer Portal.',
@@ -243,6 +317,11 @@ export const projects: Projects = [
       en: 'A parametric 3D configurator for a timber carport: the user sets dimensions and walls, and the model and 2D drawing rebuild in real time.',
       pl: 'Parametryczny konfigurator 3D drewnianej wiaty: użytkownik ustawia wymiary i ściany, a model i rysunek 2D przebudowują się w czasie rzeczywistym.',
     },
+    proves: {
+      uk: 'Параметрична 3D-геометрія і 2D-креслення наживо',
+      en: 'Parametric 3D geometry and live 2D drawings',
+      pl: 'Parametryczna geometria 3D i rysunki 2D na żywo',
+    },
     points: {
       uk: [
         'Чистий Three.js без фреймворків: розміри 2–8 м, конструкція (колони, балки, крокви, покрівля) збирається з OBJ-моделей за правилами монтажу.',
@@ -269,11 +348,17 @@ export const projects: Projects = [
   {
     slug: 'reactshop',
     name: { uk: 'ReactShop', en: 'ReactShop', pl: 'ReactShop' },
+    more: true,
     label: 'pet',
     summary: {
       uk: 'E-commerce вітрина, перенесена з Vite SPA на Next.js App Router заради SEO і швидкого першого рендеру: каталог, фасетний пошук, кошик і checkout.',
       en: 'An e-commerce storefront migrated from a Vite SPA to the Next.js App Router for SEO and a fast first render: catalogue, faceted search, cart and checkout.',
       pl: 'Sklep e-commerce przeniesiony z Vite SPA na Next.js App Router dla SEO i szybkiego pierwszego renderu: katalog, wyszukiwanie fasetowe, koszyk i checkout.',
+    },
+    proves: {
+      uk: 'SEO і швидкість на Next.js App Router',
+      en: 'SEO and speed on the Next.js App Router',
+      pl: 'SEO i szybkość na Next.js App Router',
     },
     points: {
       uk: [

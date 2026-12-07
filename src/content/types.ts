@@ -23,6 +23,14 @@ export type Project = {
   year?: string;
   /** One sentence, shown on Home and used as the page description. */
   summary: L10n;
+  /** What the project proves, a few words shown under its name. */
+  proves: L10n;
+  /** Listed under "More" on Home instead of the main list. */
+  more?: boolean;
+  /** Screenshot in /public/previews, shown on the card and the project page. */
+  preview?: { src: string; width: number; height: number };
+  /** Task → solution (the points) → result, for projects with an evaluation to show. */
+  story?: { task: L10n; result: L10n; table?: ResultsTable };
   /** What was built, one point per line. */
   points: L10n<readonly string[]>;
   stack: readonly string[];
@@ -38,6 +46,12 @@ export type Project = {
 /** Home order is the array order. */
 export type Projects = readonly Project[];
 
+export type ResultsTable = {
+  caption: L10n;
+  head: L10n<readonly string[]>;
+  rows: L10n<readonly (readonly string[])[]>;
+};
+
 export type ExperienceItem = {
   role: L10n;
   company: L10n;
@@ -46,5 +60,7 @@ export type ExperienceItem = {
 };
 
 export type SkillGroup = { title: L10n; items: readonly string[] };
+
+export type Stack = { key: readonly string[]; groups: readonly SkillGroup[] };
 
 export type ContactLink = { label: string; href: string; text: string };

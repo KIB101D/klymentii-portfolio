@@ -12,12 +12,13 @@ Next.js 16 (App Router, fully static) · TypeScript strict · Tailwind CSS 4 · 
 
 ```
 src/
-  app/[locale]/              home: name, intro, contacts, stack, projects, experience
-  app/[locale]/work/[slug]/  project page: description, stack, demo and GitHub links
+  app/[locale]/              home: name, status, intro, proofs, stack, projects (+ More), experience, contacts
+  app/[locale]/work/[slug]/  project page: description, preview, task → solution → result (when set), stack, links
   proxy.ts                   redirects unprefixed paths by Accept-Language (x-default: /en)
   i18n/                      locale config and typed dictionaries (en.ts is the schema)
   content/projects.ts        all project texts in three languages
-  content/site.ts            intro, contacts, experience and stack
+  content/site.ts            intro, status, proofs, contacts, experience and stack
+  public/previews/           project screenshots (set `preview` in projects.ts)
 ```
 
 To change a project, edit `src/content/projects.ts`. A missing translation is a type error.
