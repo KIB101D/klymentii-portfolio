@@ -14,9 +14,8 @@ export const en = {
   home: {
     heading: 'Projects',
     experience: 'Experience',
-    skills: 'Stack',
+    skills: 'Stack:',
     contacts: 'Contacts',
-    fullStack: 'Full stack',
     more: 'More',
   },
   project: {
@@ -30,6 +29,8 @@ export const en = {
     github: 'GitHub',
     stack: 'Stack',
     opensInNewTab: 'opens in a new tab',
+    details: 'Read more',
+    code: 'Code',
     task: 'Task',
     solution: 'Solution',
     result: 'Result',

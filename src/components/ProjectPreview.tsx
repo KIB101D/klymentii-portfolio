@@ -1,41 +1,54 @@
 import Image from 'next/image';
+import type { CSSProperties } from 'react';
 import type { Project } from '@/content/types';
 
 type Props = {
   preview: NonNullable<Project['preview']>;
-  /** Card: fixed 16:10 frame cropped from the top. Page: the whole screenshot. */
-  variant: 'card' | 'page';
+  /** feature: wide 16:9 crop; card: 16:10 crop; page: the whole screenshot. All crops keep the top. */
+  variant: 'feature' | 'card' | 'page';
+  /** Slight tilt in degrees, so the shot sits on the page like the name sticker. */
+  tilt?: number;
   priority?: boolean;
 };
 
+const frame = { feature: 'aspect-[16/9]', card: 'aspect-[16/10]', page: '' } as const;
+const sizes = {
+  feature: '(min-width: 1248px) 1200px, 100vw',
+  card: '(min-width: 768px) 58vw, 100vw',
+  page: '(min-width: 768px) 768px, 100vw',
+} as const;
+
 /** Screenshot, or a muted looping clip over it; the clip is hidden for prefers-reduced-motion. */
-export function ProjectPreview({ preview, variant, priority }: Props) {
-  const card = variant === 'card';
-  const media = card ? 'absolute inset-0 h-full w-full object-cover object-top' : 'h-auto w-full';
+export function ProjectPreview({ preview, variant, tilt = 0, priority }: Props) {
+  const cropped = variant !== 'page';
+  const media = cropped ? 'absolute inset-0 h-full w-full object-cover object-top' : 'h-auto w-full';
+  const style = { '--tilt': `${tilt}deg` } as CSSProperties;
 
   return (
-    <div className={`preview ${card ? 'relative aspect-[16/10]' : 'relative'}`}>
-      <Image
-        src={preview.src}
-        width={preview.width}
-        height={preview.height}
-        alt=""
-        sizes={card ? '(min-width: 640px) 33vw, 100vw' : '(min-width: 768px) 768px, 100vw'}
-        priority={priority ?? false}
-        className={`${media} ${card ? 'transition-transform duration-300 group-hover:scale-[1.02]' : ''}`}
-      />
-      {preview.video ? (
-        <video
-          src={preview.video}
-          poster={preview.src}
-          autoPlay
-          muted
-          loop
-          playsInline
-          aria-hidden="true"
-          className={`preview-video ${card ? media : 'absolute inset-0 h-full w-full object-cover'}`}
+    <div className={`shot ${tilt ? 'shot-taped' : ''}`} style={style}>
+      <div className={`shot-frame relative ${frame[variant]}`}>
+        <Image
+          src={preview.src}
+          width={preview.width}
+          height={preview.height}
+          alt=""
+          sizes={sizes[variant]}
+          priority={priority ?? false}
+          className={media}
         />
-      ) : null}
+        {preview.video ? (
+          <video
+            src={preview.video}
+            poster={preview.src}
+            autoPlay
+            muted
+            loop
+            playsInline
+            aria-hidden="true"
+            className={`preview-video ${cropped ? media : 'absolute inset-0 h-full w-full object-cover'}`}
+          />
+        ) : null}
+      </div>
     </div>
   );
 }

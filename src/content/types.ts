@@ -25,6 +25,8 @@ export type Project = {
   summary: L10n;
   /** What the project proves, a few words shown under its name. */
   proves: L10n;
+  /** One number that backs the project up, shown big next to it on Home. */
+  metric?: { value: string; label: L10n };
   /** Listed under "More" on Home instead of the main list. */
   more?: boolean;
   /** Screenshot in /public/previews, shown on the card and the project page. */
@@ -59,8 +61,6 @@ export type ExperienceItem = {
   points: L10n<readonly string[]>;
 };
 
-export type SkillGroup = { title: L10n; items: readonly string[] };
 
-export type Stack = { key: readonly string[]; groups: readonly SkillGroup[] };
 
 export type ContactLink = { label: string; href: string; text: string };

@@ -15,9 +15,8 @@ export const pl: Dictionary = {
   home: {
     heading: 'Projekty',
     experience: 'Doświadczenie',
-    skills: 'Stack',
+    skills: 'Stack:',
     contacts: 'Kontakt',
-    fullStack: 'Pełny stack',
     more: 'Więcej',
   },
   project: {
@@ -31,6 +30,8 @@ export const pl: Dictionary = {
     github: 'GitHub',
     stack: 'Stack',
     opensInNewTab: 'otwiera się w nowej karcie',
+    details: 'Więcej',
+    code: 'Kod',
     task: 'Zadanie',
     solution: 'Rozwiązanie',
     result: 'Wynik',

@@ -1,6 +1,6 @@
-import type { ContactLink, ExperienceItem, L10n, Stack } from './types';
+import type { ContactLink, ExperienceItem, L10n } from './types';
 
-export const site: { name: L10n; title: string; intro: L10n; status: L10n; proofs: L10n<readonly string[]> } = {
+export const site: { name: L10n; title: string; intro: L10n; status: L10n } = {
   name: { uk: 'Климентій Бойко', en: 'Klymentii Boiko', pl: 'Klymentii Boiko' },
   title: 'Full-stack / Product Engineer',
   intro: {
@@ -9,14 +9,9 @@ export const site: { name: L10n; title: string; intro: L10n; status: L10n; proof
     pl: 'Full-stack developer, który prowadzi produkt od pomysłu i specyfikacji do produkcji. 1,5 roku doświadczenia: React i Next.js na froncie, Node.js, Python i PostgreSQL na backendzie, testy i CI. Pracuję zdalnie z Hiszpanii.',
   },
   status: {
-    uk: 'Відкритий до пропозицій · full-time, віддалено',
-    en: 'Open to offers · full-time, remote',
-    pl: 'Otwarty na oferty · pełny etat, zdalnie',
-  },
-  proofs: {
-    uk: ['Усі проєкти в продакшені', '170+ тестів у Casacast', '400+ тестів у Job Radar', '0 вигаданих фактів у Screen to Bug Report'],
-    en: ['Every project is in production', '170+ tests in Casacast', '400+ tests in Job Radar', '0 invented facts in Screen to Bug Report'],
-    pl: ['Wszystkie projekty na produkcji', '170+ testów w Casacast', '400+ testów w Job Radar', '0 wymyślonych faktów w Screen to Bug Report'],
+    uk: 'Відкритий до пропозицій: full-time, віддалено',
+    en: 'Open to offers: full-time, remote',
+    pl: 'Otwarty na oferty: pełny etat, zdalnie',
   },
 };
 
@@ -101,25 +96,5 @@ export const experience: readonly ExperienceItem[] = [
   },
 ];
 
-/** Key line shown on Home; the groups (like the Full-stack CV) open under "Full stack". */
-export const stack: Stack = {
-  key: ['TypeScript', 'React', 'Next.js', 'Node.js', 'Python', 'Django', 'PostgreSQL', 'Tailwind CSS', 'Three.js', 'Vitest'],
-  groups: [
-    {
-      title: { uk: 'Фронтенд', en: 'Frontend', pl: 'Frontend' },
-      items: ['React 19', 'Next.js 16', 'TypeScript', 'Tailwind CSS 4', 'Zustand', 'React Flow', 'd3'],
-    },
-    {
-      title: { uk: 'Бекенд', en: 'Back end', pl: 'Backend' },
-      items: ['Node.js (Fastify)', 'Python (Django, FastAPI)', 'PostgreSQL', 'Drizzle ORM', 'DynamoDB', 'Zod', 'REST API', 'Stripe', 'Telegram Bot API'],
-    },
-    {
-      title: { uk: 'Якість та інфра', en: 'Quality and infra', pl: 'Jakość i infra' },
-      items: ['Vitest', 'pytest', 'GitHub Actions', 'Docker', 'Vercel', 'Neon'],
-    },
-    {
-      title: { uk: '3D і анімація', en: '3D and motion', pl: '3D i animacja' },
-      items: ['Three.js', 'GSAP', 'Lenis', 'Web Audio API'],
-    },
-  ],
-};
+/** Short stack line in the hero; the full list lives in the CVs. */
+export const stack: readonly string[] = ['TypeScript', 'React', 'Next.js', 'Node.js', 'Python', 'Django', 'PostgreSQL', 'Three.js'];

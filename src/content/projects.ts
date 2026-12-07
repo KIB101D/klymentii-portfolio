@@ -18,6 +18,14 @@ export const projects: Projects = [
       en: 'Queues with retries, integrations, auth, 170+ tests',
       pl: 'Kolejki z ponowieniami, integracje, autoryzacja, 170+ testów',
     },
+    metric: {
+      value: '170+',
+      label: {
+        uk: 'тестів, CI з реальною PostgreSQL',
+        en: 'tests, CI against a real PostgreSQL',
+        pl: 'testów, CI z prawdziwym PostgreSQL',
+      },
+    },
     points: {
       uk: [
         'Мультипублікація: агент вносить оголошення один раз, і воно виходить на сайт агенції, у XML-фід для порталів і в Telegram-канал. Продане знімається з усіх каналів автоматично.',
@@ -67,6 +75,14 @@ export const projects: Projects = [
       uk: 'LLM з перевіркою якості, оцінкою і ціною запиту',
       en: 'LLM output with validation, evaluation and per-run cost',
       pl: 'LLM z walidacją, oceną jakości i kosztem zapytania',
+    },
+    metric: {
+      value: '0',
+      label: {
+        uk: 'вигаданих фактів на тестових записах',
+        en: 'invented facts on the test recordings',
+        pl: 'wymyślonych faktów na nagraniach testowych',
+      },
     },
     points: {
       uk: [
@@ -203,6 +219,14 @@ export const projects: Projects = [
       en: 'Scraping, Telegram bot, background jobs, 400+ tests',
       pl: 'Parsowanie, bot Telegram, zadania w tle, 400+ testów',
     },
+    metric: {
+      value: '400+',
+      label: {
+        uk: 'тестів, CI на SQLite і Postgres',
+        en: 'tests, CI on SQLite and Postgres',
+        pl: 'testów, CI na SQLite i Postgres',
+      },
+    },
     points: {
       uk: [
         'Парсер на httpx, feedparser і BeautifulSoup: User-Agent, таймаути, повтори з backoff лише для 429 і 5xx з урахуванням Retry-After; дедуплікація за канонічним URL, бо guid у DOU змінюється.',
@@ -251,6 +275,14 @@ export const projects: Projects = [
       en: '3D, scroll animation and in-browser sound, with a designer',
       pl: '3D, animacja scrolla i dźwięk w przeglądarce, z projektantem',
     },
+    metric: {
+      value: '5',
+      label: {
+        uk: 'треків синтезуються в браузері, без аудіофайлів',
+        en: 'tracks synthesised in the browser, no audio files',
+        pl: 'utworów syntezowanych w przeglądarce, bez plików audio',
+      },
+    },
     points: {
       uk: [
         '3D-показ платівок, конверта й техніки на Three.js з інтерактивом: платівку на столі можна вибрати кліком (raycasting), і вона починає грати; hover-стани й анімація моделей.',
@@ -289,6 +321,14 @@ export const projects: Projects = [
       uk: 'Підписки Stripe, вебхуки, DynamoDB',
       en: 'Stripe subscriptions, webhooks, DynamoDB',
       pl: 'Subskrypcje Stripe, webhooki, DynamoDB',
+    },
+    metric: {
+      value: '26',
+      label: {
+        uk: 'тестів, вебхуки Stripe ідемпотентні',
+        en: 'tests, idempotent Stripe webhooks',
+        pl: 'testów, idempotentne webhooki Stripe',
+      },
     },
     points: {
       uk: [

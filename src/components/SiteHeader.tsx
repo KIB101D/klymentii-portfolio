@@ -13,7 +13,6 @@ type Props = {
 
 export function SiteHeader({ locale, t, path }: Props) {
   const sections = [
-    { id: 'stack', label: t.home.skills },
     { id: 'projects', label: t.home.heading },
     { id: 'experience', label: t.home.experience },
     { id: 'contacts', label: t.home.contacts },
