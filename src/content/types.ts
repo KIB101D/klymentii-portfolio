@@ -3,8 +3,16 @@ import type { Locale } from '@/i18n/config';
 /** Localised value: every locale is required, so a missing translation is a type error. */
 export type L10n<T = string> = Readonly<Record<Locale, T>>;
 
-export type ProjectSlug = 'casacast' | 'loop' | 'canopy-configurator' | 'ekonom' | 'reactshop';
-export type ProjectLabel = 'freelance' | 'test-task-product' | 'pet';
+export type ProjectSlug =
+  | 'casacast'
+  | 'ekonom'
+  | 'loop'
+  | 'job-radar'
+  | 'epoch'
+  | 'screen-to-bug-report'
+  | 'canopy-configurator'
+  | 'reactshop';
+export type ProjectLabel = 'freelance' | 'pet';
 
 export type ProjectLink = { label: L10n; href: string };
 
@@ -28,4 +36,15 @@ export type Project = {
 };
 
 /** Home order is the array order. */
-export type Projects = readonly [Project, Project, Project, Project, Project];
+export type Projects = readonly Project[];
+
+export type ExperienceItem = {
+  role: L10n;
+  company: L10n;
+  period: L10n;
+  points: L10n<readonly string[]>;
+};
+
+export type SkillGroup = { title: L10n; items: readonly string[] };
+
+export type ContactLink = { label: string; href: string; text: string };

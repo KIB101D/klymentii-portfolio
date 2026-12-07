@@ -1,8 +1,8 @@
 /** English is the schema: uk.ts and pl.ts are typed as `Dictionary`, so a missing or extra key is a type error. */
 export const en = {
   meta: {
-    title: 'Klymentii Boiko, Frontend / Product Engineer',
-    description: 'Projects by Klymentii Boiko: Casacast, LOOP, Canopy Configurator, Ekonom, ReactShop.',
+    title: 'Klymentii Boiko, Full-stack / Product Engineer',
+    description: 'Projects by Klymentii Boiko: Casacast, Ekonom, LOOP, Job Radar, Epoch, Screen to Bug Report, Canopy Configurator, ReactShop.',
   },
   nav: {
     skip: 'Skip to content',
@@ -12,11 +12,13 @@ export const en = {
   },
   home: {
     heading: 'Projects',
+    experience: 'Experience',
+    skills: 'Stack',
+    contacts: 'Contacts',
   },
   project: {
     labels: {
       freelance: 'Freelance',
-      'test-task-product': 'Test task → product',
       pet: 'Pet project',
     },
     back: 'All projects',

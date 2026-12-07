@@ -1,6 +1,6 @@
 import type { Project, ProjectSlug, Projects } from './types';
 
-/** Texts come from the Universal CV (UA / EN / PL). */
+/** Texts come from the CVs (UA / EN / PL). Commercial projects first. */
 export const projects: Projects = [
   {
     slug: 'casacast',
@@ -47,6 +47,42 @@ export const projects: Projects = [
     },
   },
   {
+    slug: 'ekonom',
+    name: { uk: 'Економ', en: 'Ekonom', pl: 'Ekonom' },
+    label: 'freelance',
+    year: '2026',
+    summary: {
+      uk: 'Аналітичний дашборд продажів для реального продуктового магазину: дані продажів перетворюються на рейтинги товарів, порівняння і підказки, що і скільки дозамовити.',
+      en: 'A sales analytics dashboard for a real grocery store: sales data turned into product rankings, comparisons and hints on what to reorder and how much.',
+      pl: 'Dashboard analityki sprzedaży dla prawdziwego sklepu spożywczego: dane sprzedażowe zamieniają się w rankingi produktów, porównania i podpowiedzi, co i ile domówić.',
+    },
+    points: {
+      uk: [
+        'Excel-журнал читається прямо в браузері, дашборд хоститься як статика без бекенду. У демо дані згенеровані, щоб не розкривати базу магазину.',
+        'Розділи огляду, товарів, рейтингів і порівняння з власними SVG-графіками на d3-scale і d3-shape, без чарт-бібліотеки.',
+        'Глобальні фільтри (період, порівняння з минулим періодом, категорії, постачальники, канал) живуть в URL, тож будь-яким звітом можна поділитися посиланням.',
+        'Запас у днях і обсяг дозамовлення; свідомо не додав фільтри, які дані журналу не дозволяють порахувати точно (наприклад, за способом оплати).',
+      ],
+      en: [
+        'The Excel journal is parsed directly in the browser and the dashboard is hosted as a static site, no backend. The demo uses generated data to keep the store’s records private.',
+        'Overview, products, ranking and comparison views with custom SVG charts on d3-scale and d3-shape, no chart library.',
+        'Global filters (period, comparison to the previous period, categories, suppliers, channel) live in the URL, so any report can be shared as a link.',
+        'Days of stock left and reorder quantities; deliberately left out filters the journal data cannot compute accurately (for example, by payment method).',
+      ],
+      pl: [
+        'Dziennik Excel jest parsowany bezpośrednio w przeglądarce, a dashboard działa jako strona statyczna bez backendu. W demo dane są wygenerowane, aby nie ujawniać bazy sklepu.',
+        'Widoki przeglądu, produktów, rankingów i porównań z własnymi wykresami SVG na d3-scale i d3-shape, bez biblioteki wykresów.',
+        'Globalne filtry (okres, porównanie z poprzednim okresem, kategorie, dostawcy, kanał) są zapisywane w URL, więc każdym raportem można podzielić się linkiem.',
+        'Zapas w dniach i ilość do domówienia; świadomie pominąłem filtry, których dane z dziennika nie pozwalają rzetelnie policzyć (np. według metody płatności).',
+      ],
+    },
+    stack: ['React 19', 'TypeScript', 'Tailwind CSS 4', 'd3'],
+    links: {
+      demo: 'https://ekonom-dashboard-demo.vercel.app/',
+      github: 'https://github.com/KIB101D/ekonom-dashboard',
+    },
+  },
+  {
     slug: 'loop',
     name: { uk: 'LOOP', en: 'LOOP', pl: 'LOOP' },
     label: 'freelance',
@@ -80,9 +116,128 @@ export const projects: Projects = [
     links: { demo: 'https://loop-records.vercel.app/' },
   },
   {
+    slug: 'job-radar',
+    name: { uk: 'Job Radar', en: 'Job Radar', pl: 'Job Radar' },
+    label: 'pet',
+    year: '2026',
+    summary: {
+      uk: 'Радар IT-вакансій: за розкладом збирає вакансії з RSS DOU, фільтрує їх і надсилає дайджести в Telegram-бот; сайт і бот працюють з однією підпискою.',
+      en: 'An IT job radar: collects vacancies from DOU RSS feeds on a schedule, filters them and sends digests to a Telegram bot; the website and the bot share one subscription.',
+      pl: 'Radar ofert IT: według harmonogramu zbiera oferty z kanałów RSS DOU, filtruje je i wysyła podsumowania do bota Telegram; strona i bot korzystają z jednej subskrypcji.',
+    },
+    points: {
+      uk: [
+        'Парсер на httpx, feedparser і BeautifulSoup: User-Agent, таймаути, повтори з backoff лише для 429 і 5xx з урахуванням Retry-After; дедуплікація за канонічним URL, бо guid у DOU змінюється.',
+        'Рівень, зарплата й місто витягуються з тексту вакансії; раз на добу перевірка на сторінках DOU, чи вакансія ще активна, з обмеженням частоти запитів.',
+        'Telegram-бот на чистому Bot API через вебхук у Django: перевірка секретного заголовка, відкидання повторних оновлень за update_id, налаштування фільтрів в одному повідомленні, що редагується.',
+        'Фонові задачі за розкладом у GitHub Actions, захищені блокуванням у базі; дайджести за годинником у часовому поясі користувача з тихими годинами і без повторних надсилань.',
+        'Сайт на Django і HTMX з автозбереженням фільтрів і живим оновленням списку; 400+ тестів (pytest, time-machine), CI на SQLite і Postgres 16, деплой на Vercel і Neon.',
+      ],
+      en: [
+        'Scraper on httpx, feedparser and BeautifulSoup: User-Agent, timeouts, backoff retries only for 429 and 5xx honouring Retry-After; dedupe by canonical URL because the DOU guid changes.',
+        'Level, salary and city are extracted from the vacancy text; a daily, rate-limited check of DOU pages marks closed vacancies.',
+        'Telegram bot on the plain Bot API via a Django webhook: secret-header check, duplicate updates dropped by update_id, filter settings in a single message edited in place.',
+        'Scheduled background jobs on GitHub Actions guarded by a DB lock; clock-aligned digests in the user’s time zone with quiet hours and no duplicate sends.',
+        'Django and HTMX website with filter autosave and a live-updating list; 400+ tests (pytest, time-machine), CI on SQLite and Postgres 16, deployed on Vercel and Neon.',
+      ],
+      pl: [
+        'Parser na httpx, feedparser i BeautifulSoup: User-Agent, timeouty, ponowienia z backoffem tylko dla 429 i 5xx z uwzględnieniem Retry-After; deduplikacja po kanonicznym URL, bo guid w DOU się zmienia.',
+        'Poziom, wynagrodzenie i miasto są wyciągane z tekstu oferty; raz dziennie sprawdzanie na stronach DOU, czy oferta jest nadal aktywna, z ograniczeniem częstotliwości zapytań.',
+        'Bot Telegram na czystym Bot API przez webhook w Django: weryfikacja tajnego nagłówka, odrzucanie powtórzonych aktualizacji po update_id, ustawienia filtrów w jednej edytowanej wiadomości.',
+        'Zadania w tle według harmonogramu w GitHub Actions, chronione blokadą w bazie; podsumowania zgodne z zegarem w strefie czasowej użytkownika, z godzinami ciszy i bez ponownych wysyłek.',
+        'Strona na Django i HTMX z autozapisem filtrów i odświeżaną na żywo listą; 400+ testów (pytest, time-machine), CI na SQLite i Postgres 16, wdrożenie na Vercel i Neon.',
+      ],
+    },
+    stack: ['Python 3.13', 'Django 5', 'HTMX', 'PostgreSQL', 'httpx', 'BeautifulSoup', 'GitHub Actions'],
+    links: {
+      demo: 'https://job-radar-drab-omega.vercel.app/',
+      github: 'https://github.com/KIB101D/job-radar',
+      extra: [
+        { label: { uk: 'Telegram-бот', en: 'Telegram bot', pl: 'Bot Telegram' }, href: 'https://t.me/job_radar_dou_bot' },
+      ],
+    },
+  },
+  {
+    slug: 'epoch',
+    name: { uk: 'Epoch', en: 'Epoch', pl: 'Epoch' },
+    label: 'pet',
+    year: '2026',
+    summary: {
+      uk: 'Історичний квіз-продукт із платною підпискою: безкоштовні розділи для всіх, Stripe Checkout для преміуму, а доступ керується подіями Stripe.',
+      en: 'A history quiz product with a subscription paywall: free chapters for everyone, Stripe Checkout for premium, and access driven by Stripe events.',
+      pl: 'Historyczny quiz z płatną subskrypcją: darmowe rozdziały dla wszystkich, Stripe Checkout dla wersji premium, a dostępem sterują zdarzenia Stripe.',
+    },
+    points: {
+      uk: [
+        'Вебхуки Stripe перевіряються за сирим тілом запиту, обробка ідемпотентна і стійка до неправильного порядку подій; повний цикл підписки з пільговим періодом для past_due і Customer Portal.',
+        'Single-table дизайн DynamoDB під патерни доступу, з умовним записом, що прив’язує клієнта Stripe рівно до одного користувача.',
+        'API на Fastify з Zod-валідацією конфігу й маршрутів, 26 тестів, деплой на Vercel з доступом до AWS через OIDC замість довготривалих ключів.',
+      ],
+      en: [
+        'Stripe webhooks verified against the raw request body, with idempotent, order-safe event handling; full subscription lifecycle with a past_due grace period and the Customer Portal.',
+        'DynamoDB single-table design built around access patterns, with a conditional write that links a Stripe customer to exactly one user.',
+        'Fastify API with Zod-validated config and routes, 26 tests, deployed on Vercel with AWS access through OIDC instead of long-lived keys.',
+      ],
+      pl: [
+        'Webhooki Stripe weryfikowane na surowym ciele żądania, idempotentna obsługa odporna na złą kolejność zdarzeń; pełny cykl subskrypcji z okresem karencji dla past_due i Customer Portal.',
+        'Projekt single-table w DynamoDB pod wzorce dostępu, z warunkowym zapisem, który wiąże klienta Stripe z dokładnie jednym użytkownikiem.',
+        'API na Fastify z walidacją konfiguracji i tras przez Zod, 26 testów, deploy na Vercel z dostępem do AWS przez OIDC zamiast długotrwałych kluczy.',
+      ],
+    },
+    stack: ['Fastify', 'TypeScript', 'Next.js 16', 'Stripe', 'DynamoDB'],
+    links: {
+      demo: 'https://web-nine-sandy-84.vercel.app/',
+      github: 'https://github.com/KIB101D/epoch',
+    },
+  },
+  {
+    slug: 'screen-to-bug-report',
+    name: { uk: 'Screen to Bug Report', en: 'Screen to Bug Report', pl: 'Screen to Bug Report' },
+    label: 'pet',
+    year: '2026',
+    summary: {
+      uk: 'Запис екрана зі зламаним сценарієм перетворюється на баг-репорт, який розробник може відтворити: кроки з кадрами, таймкод збою і текст на екрані, що його доводить.',
+      en: 'A screen recording of a broken flow becomes a bug report a developer can reproduce: steps with frames, the timecode of the failure and the on-screen text that proves it.',
+      pl: 'Nagranie ekranu z niedziałającym scenariuszem zamienia się w raport błędu, który programista może odtworzyć: kroki z klatkami, timecode awarii i tekst na ekranie, który ją potwierdza.',
+    },
+    points: {
+      uk: [
+        'Кожен факт позначено: видно на екрані, каже спікер або невідомо; без вигаданих стек-трейсів і причин. Вердикт: відтворюється, не видно на записі (спікер каже про збій, якого екран не показує) або потрібне уточнення.',
+        'Gemini API з responseSchema; відповідь перевіряється Zod-схемою з перехресними правилами між полями, а невалідна отримує один повторний запит.',
+        'Набір тестових записів з очікуваними фактами, записаними до першого запуску, і скрипт оцінки: знайдені факти, таймкоди ±2 с, вигадані факти. На фінальній конфігурації 0 вигаданих фактів.',
+        'Час і ціна кожного запуску видно у звіті: медіана 8 с і ≈ $0.003 за запис. Кадри знімаються в браузері через canvas, без ffmpeg на сервері; записи видаляються одразу після аналізу.',
+        'Демо-магазин з реальним дефектом і виправлена версія для перевірки; клік по кроку перемотує плеєр на потрібний кадр, експорт у Markdown або JSON.',
+      ],
+      en: [
+        'Every fact is marked as on screen, speaker says or unknown, with no invented stack traces or causes. Verdict: reproducible, not visible (the speaker claims a failure the screen does not show) or needs clarification.',
+        'Gemini API with a responseSchema; the answer is checked by a Zod schema with cross-field rules, and an invalid one gets a single retry.',
+        'A set of test recordings with expected facts written before the first run, plus an evaluation script: facts found, timecodes within ±2 s, invented facts. The final configuration invents none.',
+        'Time and cost of every run are shown in the report: 8 s median and ≈ $0.003 per recording. Frames are captured in the browser with canvas, no ffmpeg on the server; recordings are deleted right after analysis.',
+        'A demo store with a real defect and a fixed version to compare; clicking a step jumps the player to its frame, export to Markdown or JSON.',
+      ],
+      pl: [
+        'Każdy fakt jest oznaczony: widoczny na ekranie, mówi o nim prelegent albo nieznany; bez wymyślonych stack trace’ów i przyczyn. Werdykt: odtwarzalny, niewidoczny (prelegent mówi o błędzie, którego ekran nie pokazuje) albo wymaga doprecyzowania.',
+        'Gemini API z responseSchema; odpowiedź jest sprawdzana schematem Zod z regułami między polami, a niepoprawna dostaje jedno ponowienie.',
+        'Zestaw nagrań testowych z oczekiwanymi faktami zapisanymi przed pierwszym uruchomieniem i skrypt oceny: znalezione fakty, timecode’y ±2 s, wymyślone fakty. Końcowa konfiguracja nie wymyśla żadnych.',
+        'Czas i koszt każdego uruchomienia widać w raporcie: mediana 8 s i ≈ $0.003 za nagranie. Klatki są przechwytywane w przeglądarce przez canvas, bez ffmpeg na serwerze; nagrania są usuwane zaraz po analizie.',
+        'Sklep demo z prawdziwym błędem i poprawiona wersja do porównania; kliknięcie kroku przewija odtwarzacz do jego klatki, eksport do Markdown lub JSON.',
+      ],
+    },
+    stack: ['Next.js 16', 'TypeScript', 'Gemini API', 'Zod', 'Vercel Blob'],
+    links: {
+      demo: 'https://screen-to-bug-report.vercel.app/',
+      demoNote: {
+        uk: 'Магазин з дефектом для запису: /demo.',
+        en: 'Store with the defect to record: /demo.',
+        pl: 'Sklep z błędem do nagrania: /demo.',
+      },
+      github: 'https://github.com/KIB101D/screen-to-bug-report',
+    },
+  },
+  {
     slug: 'canopy-configurator',
     name: { uk: 'Canopy Configurator', en: 'Canopy Configurator', pl: 'Canopy Configurator' },
-    label: 'test-task-product',
+    label: 'pet',
     summary: {
       uk: 'Параметричний 3D-конфігуратор дерев’яного навісу: користувач задає розміри й стіни, а модель і 2D-креслення перебудовуються в реальному часі.',
       en: 'A parametric 3D configurator for a timber carport: the user sets dimensions and walls, and the model and 2D drawing rebuild in real time.',
@@ -91,17 +246,17 @@ export const projects: Projects = [
     points: {
       uk: [
         'Чистий Three.js без фреймворків: розміри 2–8 м, конструкція (колони, балки, крокви, покрівля) збирається з OBJ-моделей за правилами монтажу.',
-        'Почав як тестове завдання від компанії, що робить 3D-конфігуратори, і довів до функціоналу їхнього продакшн-продукту. Додав власні параметричні моделі: дерев’яні та розсувні скляні стіни, двері, ламелі, комору.',
+        'Довів до функціоналу комерційного продакшн-конфігуратора. Додав власні параметричні моделі: дерев’яні та розсувні скляні стіни, двері, ламелі, комору.',
         '2D-план у SVG з розмірними ланцюжками, розмірні лінії в 3D (CSS2DRenderer, підписи за конструкцією стають напівпрозорими), конфігурація в URL, адаптив для мобільних.',
       ],
       en: [
         'Plain Three.js, no framework: dimensions of 2–8 m, the structure (posts, beams, rafters, roofing) assembled from OBJ models by construction rules.',
-        'Started as a test task from a 3D configurator company and extended it to match the features of their production product. Added my own parametric models: timber and sliding glass walls, doors, slat screens, a storage room.',
+        'Extended it to the feature set of a commercial production configurator. Added my own parametric models: timber and sliding glass walls, doors, slat screens, a storage room.',
         'SVG floor plan with dimension chains, 3D dimension lines (CSS2DRenderer, labels hidden by the structure fade out), configuration stored in the URL, mobile layout.',
       ],
       pl: [
         'Czysty Three.js bez frameworków: wymiary 2–8 m, konstrukcja (słupy, belki, krokwie, pokrycie dachu) składana z modeli OBJ według zasad montażu.',
-        'Zacząłem jako zadanie testowe od firmy tworzącej konfiguratory 3D i rozbudowałem je do funkcjonalności ich produkcyjnego produktu. Dodałem własne modele parametryczne: drewniane i przesuwne szklane ściany, drzwi, lamele, schowek.',
+        'Rozbudowałem go do funkcjonalności komercyjnego, produkcyjnego konfiguratora. Dodałem własne modele parametryczne: drewniane i przesuwne szklane ściany, drzwi, lamele, schowek.',
         'Plan 2D w SVG z łańcuchami wymiarowymi, linie wymiarowe w 3D (CSS2DRenderer, etykiety zasłonięte konstrukcją stają się półprzezroczyste), konfiguracja w URL, wersja mobilna.',
       ],
     },
@@ -109,42 +264,6 @@ export const projects: Projects = [
     links: {
       demo: 'https://canopy-configurator-omega.vercel.app/',
       github: 'https://github.com/KIB101D/canopy-configurator',
-    },
-  },
-  {
-    slug: 'ekonom',
-    name: { uk: 'Економ', en: 'Ekonom', pl: 'Ekonom' },
-    label: 'freelance',
-    year: '2026',
-    summary: {
-      uk: 'Аналітичний дашборд продажів для реального продуктового магазину: від Excel-журналу до рейтингів товарів, порівнянь і підказок, що і скільки дозамовити.',
-      en: 'A sales analytics dashboard for a real grocery store: from an Excel sales journal to product rankings, comparisons and hints on what to reorder and how much.',
-      pl: 'Dashboard analityki sprzedaży dla prawdziwego sklepu spożywczego: od excelowego dziennika sprzedaży do rankingów produktów, porównań i podpowiedzi, co i ile domówić.',
-    },
-    points: {
-      uk: [
-        'Excel-журнал читається прямо в браузері, дашборд хоститься як статика без бекенду. У демо дані згенеровані, щоб не розкривати базу магазину.',
-        'Розділи огляду, товарів, рейтингів і порівняння з власними SVG-графіками на d3-scale і d3-shape, без чарт-бібліотеки.',
-        'Глобальні фільтри (період, порівняння з минулим періодом, категорії, постачальники, канал) живуть в URL, тож будь-яким звітом можна поділитися посиланням.',
-        'Запас у днях і обсяг дозамовлення; свідомо не додав фільтри, які дані журналу не дозволяють порахувати точно (наприклад, за способом оплати).',
-      ],
-      en: [
-        'The Excel journal is parsed directly in the browser and the dashboard is hosted as a static site, no backend. The demo uses generated data to keep the store’s records private.',
-        'Overview, products, ranking and comparison views with custom SVG charts on d3-scale and d3-shape, no chart library.',
-        'Global filters (period, comparison to the previous period, categories, suppliers, channel) live in the URL, so any report can be shared as a link.',
-        'Days of stock left and reorder quantities; deliberately left out filters the journal data cannot compute accurately (for example, by payment method).',
-      ],
-      pl: [
-        'Dziennik Excel jest parsowany bezpośrednio w przeglądarce, a dashboard działa jako strona statyczna bez backendu. W demo dane są wygenerowane, aby nie ujawniać bazy sklepu.',
-        'Widoki przeglądu, produktów, rankingów i porównań z własnymi wykresami SVG na d3-scale i d3-shape, bez biblioteki wykresów.',
-        'Globalne filtry (okres, porównanie z poprzednim okresem, kategorie, dostawcy, kanał) są zapisywane w URL, więc każdym raportem można podzielić się linkiem.',
-        'Zapas w dniach i ilość do domówienia; świadomie pominąłem filtry, których dane z dziennika nie pozwalają rzetelnie policzyć (np. według metody płatności).',
-      ],
-    },
-    stack: ['React 19', 'TypeScript', 'Tailwind CSS 4', 'd3'],
-    links: {
-      demo: 'https://ekonom-dashboard-demo.vercel.app/',
-      github: 'https://github.com/KIB101D/ekonom-dashboard',
     },
   },
   {

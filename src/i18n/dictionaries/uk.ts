@@ -2,8 +2,8 @@ import type { Dictionary } from './en';
 
 export const uk: Dictionary = {
   meta: {
-    title: 'Климентій Бойко, Frontend / Product Engineer',
-    description: 'Проєкти Климентія Бойка: Casacast, LOOP, Canopy Configurator, Економ, ReactShop.',
+    title: 'Климентій Бойко, Full-stack / Product Engineer',
+    description: 'Проєкти Климентія Бойка: Casacast, Економ, LOOP, Job Radar, Epoch, Screen to Bug Report, Canopy Configurator, ReactShop.',
   },
   nav: {
     skip: 'Перейти до змісту',
@@ -13,11 +13,13 @@ export const uk: Dictionary = {
   },
   home: {
     heading: 'Проєкти',
+    experience: 'Досвід',
+    skills: 'Стек',
+    contacts: 'Контакти',
   },
   project: {
     labels: {
       freelance: 'Фріланс',
-      'test-task-product': 'Тестове → продукт',
       pet: 'Pet-проєкт',
     },
     back: 'Усі проєкти',

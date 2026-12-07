@@ -2,8 +2,8 @@ import type { Dictionary } from './en';
 
 export const pl: Dictionary = {
   meta: {
-    title: 'Klymentii Boiko, Frontend / Product Engineer',
-    description: 'Projekty Klymentiia Boiko: Casacast, LOOP, Canopy Configurator, Ekonom, ReactShop.',
+    title: 'Klymentii Boiko, Full-stack / Product Engineer',
+    description: 'Projekty Klymentiia Boiko: Casacast, Ekonom, LOOP, Job Radar, Epoch, Screen to Bug Report, Canopy Configurator, ReactShop.',
   },
   nav: {
     skip: 'Przejdź do treści',
@@ -13,11 +13,13 @@ export const pl: Dictionary = {
   },
   home: {
     heading: 'Projekty',
+    experience: 'Doświadczenie',
+    skills: 'Stack',
+    contacts: 'Kontakt',
   },
   project: {
     labels: {
       freelance: 'Freelance',
-      'test-task-product': 'Zadanie testowe → produkt',
       pet: 'Projekt własny',
     },
     back: 'Wszystkie projekty',
