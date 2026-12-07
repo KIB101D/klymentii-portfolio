@@ -248,6 +248,12 @@
     align-self: start;
   }
 
+  @media (prefers-reduced-motion: reduce) {
+    .preview-video {
+      display: none;
+    }
+  }
+
   .story-heading {
     font-size: var(--text-xs);
     font-weight: 700;

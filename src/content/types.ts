@@ -28,7 +28,7 @@ export type Project = {
   /** Listed under "More" on Home instead of the main list. */
   more?: boolean;
   /** Screenshot in /public/previews, shown on the card and the project page. */
-  preview?: { src: string; width: number; height: number };
+  preview?: { src: string; width: number; height: number; video?: string };
   /** Task → solution (the points) → result, for projects with an evaluation to show. */
   story?: { task: L10n; result: L10n; table?: ResultsTable };
   /** What was built, one point per line. */

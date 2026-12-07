@@ -7,6 +7,7 @@ export const projects: Projects = [
     name: { uk: 'Casacast', en: 'Casacast', pl: 'Casacast' },
     label: 'freelance',
     year: '2026',
+    preview: { src: '/previews/casacast.webp', width: 1600, height: 902 },
     summary: {
       uk: 'Повноцінний сайт агенції нерухомості з адмінкою: оголошення публікується на кількох сервісах одночасно, а листування з лідами ведеться через email прямо в інтерфейсі.',
       en: 'A full real-estate agency website with an admin panel: each listing is published to several services at once, and email conversations with leads happen right inside the app.',
@@ -56,6 +57,7 @@ export const projects: Projects = [
     name: { uk: 'Screen to Bug Report', en: 'Screen to Bug Report', pl: 'Screen to Bug Report' },
     label: 'product',
     year: '2026',
+    preview: { src: '/previews/screen-to-bug-report.webp', width: 1600, height: 1000 },
     summary: {
       uk: 'Запис екрана зі зламаним сценарієм перетворюється на баг-репорт, який розробник може відтворити: кроки з кадрами, таймкод збою і текст на екрані, що його доводить.',
       en: 'A screen recording of a broken flow becomes a bug report a developer can reproduce: steps with frames, the timecode of the failure and the on-screen text that proves it.',
@@ -149,6 +151,7 @@ export const projects: Projects = [
     name: { uk: 'Економ', en: 'Ekonom', pl: 'Ekonom' },
     label: 'freelance',
     year: '2026',
+    preview: { src: '/previews/ekonom.webp', width: 1600, height: 902 },
     summary: {
       uk: 'Аналітичний дашборд продажів для реального продуктового магазину: дані продажів перетворюються на рейтинги товарів, порівняння і підказки, що і скільки дозамовити.',
       en: 'A sales analytics dashboard for a real grocery store: sales data turned into product rankings, comparisons and hints on what to reorder and how much.',
@@ -237,6 +240,7 @@ export const projects: Projects = [
     name: { uk: 'LOOP', en: 'LOOP', pl: 'LOOP' },
     label: 'freelance',
     year: '2026',
+    preview: { src: '/previews/loop.webp', width: 1600, height: 898, video: '/previews/loop.mp4' },
     summary: {
       uk: 'Креативний скрол-лендінг магазину платівок, касет і аудіотехніки у прямій співпраці з дизайнером: 3D-показ товарів, 2D-анімація і музика, що генерується в браузері та синхронізована зі скролом.',
       en: 'A creative scroll-driven landing page for a vinyl, tape and audio-gear shop, built in direct collaboration with a designer: 3D product showcase, 2D animation and in-browser generated music synced to the scroll.',
@@ -275,6 +279,7 @@ export const projects: Projects = [
     name: { uk: 'Epoch', en: 'Epoch', pl: 'Epoch' },
     label: 'pet',
     year: '2026',
+    preview: { src: '/previews/epoch.webp', width: 1600, height: 902 },
     summary: {
       uk: 'Історичний квіз-продукт із платною підпискою: безкоштовні розділи для всіх, Stripe Checkout для преміуму, а доступ керується подіями Stripe.',
       en: 'A history quiz product with a subscription paywall: free chapters for everyone, Stripe Checkout for premium, and access driven by Stripe events.',
@@ -312,6 +317,7 @@ export const projects: Projects = [
     slug: 'canopy-configurator',
     name: { uk: 'Canopy Configurator', en: 'Canopy Configurator', pl: 'Canopy Configurator' },
     label: 'pet',
+    preview: { src: '/previews/canopy-configurator.webp', width: 1600, height: 902 },
     summary: {
       uk: 'Параметричний 3D-конфігуратор дерев’яного навісу: користувач задає розміри й стіни, а модель і 2D-креслення перебудовуються в реальному часі.',
       en: 'A parametric 3D configurator for a timber carport: the user sets dimensions and walls, and the model and 2D drawing rebuild in real time.',

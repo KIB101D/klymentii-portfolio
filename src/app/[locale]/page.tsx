@@ -1,4 +1,3 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { isLocale } from '@/i18n/config';
@@ -7,6 +6,7 @@ import { contacts, experience, site, stack } from '@/content/site';
 import { projects } from '@/content/projects';
 import { SiteHeader } from '@/components/SiteHeader';
 import { ProjectMeta } from '@/components/ProjectMeta';
+import { ProjectPreview } from '@/components/ProjectPreview';
 
 export default async function HomePage({ params }: PageProps<'/[locale]'>) {
   const { locale } = await params;
@@ -120,15 +120,8 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
                     {project.summary[locale]}
                   </p>
                   {project.preview ? (
-                    <div className="preview sm:col-span-4">
-                      <Image
-                        src={project.preview.src}
-                        width={project.preview.width}
-                        height={project.preview.height}
-                        alt=""
-                        sizes="(min-width: 640px) 33vw, 100vw"
-                        className="h-auto w-full transition-transform duration-300 group-hover:scale-[1.02]"
-                      />
+                    <div className="sm:col-span-4">
+                      <ProjectPreview preview={project.preview} variant="card" />
                     </div>
                   ) : (
                     <span

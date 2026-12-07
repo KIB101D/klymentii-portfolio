@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { alternatesFor, isLocale, locales } from '@/i18n/config';
@@ -8,6 +7,7 @@ import { getProject, isProjectSlug, projectSlugs } from '@/content/projects';
 import { SiteHeader } from '@/components/SiteHeader';
 import { ProjectMeta } from '@/components/ProjectMeta';
 import { ExternalLink } from '@/components/ExternalLink';
+import { ProjectPreview } from '@/components/ProjectPreview';
 
 export const dynamicParams = false;
 
@@ -68,16 +68,8 @@ export default async function ProjectPage({ params }: PageProps<'/[locale]/work/
           {links.demoNote ? <p className="mt-3 text-sm text-ink-muted">{links.demoNote[locale]}</p> : null}
 
           {project.preview ? (
-            <div className="preview mt-10">
-              <Image
-                src={project.preview.src}
-                width={project.preview.width}
-                height={project.preview.height}
-                alt=""
-                sizes="(min-width: 768px) 768px, 100vw"
-                priority
-                className="h-auto w-full"
-              />
+            <div className="mt-10">
+              <ProjectPreview preview={project.preview} variant="page" priority />
             </div>
           ) : null}
 
